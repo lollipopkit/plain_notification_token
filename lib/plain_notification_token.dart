@@ -43,12 +43,12 @@ class ApnsToken {
 
   /// On iOS, prompts the user for notification permissions the first time it is called.
   ///
-  /// Does nothing on Android.
+  /// Does nothing on non-iOS platforms.
   Future<void> requestPermission(
       [IosNotificationSettings settings = const IosNotificationSettings()]) async {
-    if (defaultTargetPlatform == TargetPlatform.android) return;
+    if (defaultTargetPlatform != TargetPlatform.iOS) return;
 
-    await _channel.invokeMethod('requestPermission', settings.toMap());
+    await _channel.invokeMethod<void>('requestPermission', settings.toMap());
   }
 
   Future<dynamic> _handleMethod(MethodCall call) async {
